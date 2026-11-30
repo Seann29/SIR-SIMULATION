@@ -6,7 +6,7 @@ const play=document.querySelectorAll(".play");
 var Simulations=[];
 
  async function load(){
-    // Try to load from localStorage first for persistence
+    // chargement des donnes depuis le local storage 
     try{
         const stored = localStorage.getItem('SIR');
         console.log(stored);
@@ -17,7 +17,7 @@ var Simulations=[];
             utilisateurs = storage.utilisateurs || [];
         }
         else if (stored== null){
-                // Fallback to data.json
+                // si rien dans le local storage , chargemetn des donnes depuis le fichier json
     try{
         var pays=await fetch("data.json");
         var  res = await pays.json();
@@ -50,7 +50,8 @@ var Simulations=[];
  }
  
 load()
-function AfficherSimulations(){
+
+  //affichage des simulations 
         userContenair.innerHTML=Simulations.map(e=>{
         return `
             <div class="users">
@@ -64,11 +65,10 @@ function AfficherSimulations(){
                     <p>lancer</p>
                  </button>
             </div>
-
         `
     })
 
-}
+
 
 
 
@@ -83,8 +83,6 @@ function AfficherSimulations(){
  
 async function init() {
     await load();
-    AfficherSimulations();
-
     const boutonsPlay = userContenair.querySelectorAll(".play");
     boutonsPlay.forEach((bouton, i) => {
         bouton.addEventListener("click", () => {
@@ -95,5 +93,3 @@ async function init() {
 
 init();
 
-
- AfficherSimulations()

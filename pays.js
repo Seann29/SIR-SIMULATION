@@ -15,12 +15,15 @@ navigation.addEventListener("mouseout", navDisp);
 
 ajouter.addEventListener("click",()=>{
     if(PaysName.value &&  population.value){
-    PaysListe.push(new Pays(PaysName.value,population.value));
-    save();
-    console.log(PaysListe);
-    updatePays();
-    PaysName.value = "";
-    population.value = "";
+        PaysListe.push(new Pays(PaysName.value,population.value));
+        save();
+        console.log(PaysListe);
+        updatePays();
+        PaysName.value = "";
+        population.value = "";
+    }
+    else{
+        alert("veuiller completer touts les champs")
     }
 
 

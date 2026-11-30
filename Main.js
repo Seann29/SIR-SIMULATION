@@ -176,8 +176,10 @@ function AfficherGraphe(){
  }
 
  function saveSimulation(userName,paysName,simulationName,parametre){
-    if(userName && paysName && simulationName && parametre){
+    let choix=window.confirm("voulez vous sauvegarder la simulations actuels ?")
+    if(userName && paysName && simulationName && parametre && choix ){
         Simulations.push(new Simulation(userName,paysName,simulationName,parametre));
+        alert("simulations sauvegarder")
     }
     else{
         alert("completer tout les champs")
