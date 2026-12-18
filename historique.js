@@ -49,10 +49,8 @@ var Simulations=[];
     })
  }
  
-load()
-
-  //affichage des simulations 
-        userContenair.innerHTML=Simulations.map(e=>{
+function afficherSimulations() {
+    userContenair.innerHTML = Simulations.map(e=>{
         return `
             <div class="users">
                     <img src="./image/methode.png" alt="">
@@ -64,9 +62,9 @@ load()
                     <img src="./image/cercle-de-jeu.png" alt="">
                     <p>lancer</p>
                  </button>
-            </div>
-        `
-    })
+            </div> `
+    }).join("");
+}
 
 
 
@@ -83,6 +81,7 @@ load()
  
 async function init() {
     await load();
+    afficherSimulations();
     const boutonsPlay = userContenair.querySelectorAll(".play");
     boutonsPlay.forEach((bouton, i) => {
         bouton.addEventListener("click", () => {
